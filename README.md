@@ -47,6 +47,9 @@ approximate-chi2/
   quartic_chi2_approximation.pdf   Note on the construction and validation of the surrogates.
   mathematica/QuarticChi2CSV.nb    Mathematica loader for the surrogate chi^2 expressions.
   chi2_data/                       CSV bundles defining the six quartic surrogates.
+
+notes/
+  PDF_Impact_on_Flavourful_Drell_Yan_SMEFT_Constraints.pdf   Paper manuscript.
 ```
 
 The result directories are organized by physics scenario and analysis setup. Empty directories are retained with `.gitkeep` files until numerical tables are added.
