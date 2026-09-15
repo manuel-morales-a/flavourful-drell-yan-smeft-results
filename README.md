@@ -22,7 +22,7 @@ The repository currently contains:
 
 Paper identifiers:
 
-- arXiv: TBD
+- arXiv: [2607.07791](https://arxiv.org/abs/2607.07791)
 - DOI: TBD
 - Journal reference: TBD
 
@@ -80,4 +80,4 @@ The CSV bundles in `approximate-chi2/chi2_data/` are self-describing, and `appro
 
 ## Citation
 
-Please cite the paper associated with this repository. The final arXiv, DOI, and journal information will be added once available.
+Please cite the paper associated with this repository, [arXiv:2607.07791](https://arxiv.org/abs/2607.07791). See `CITATION.cff` for a machine-readable citation. The DOI and journal information will be added once available.

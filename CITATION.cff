@@ -9,6 +9,10 @@ authors:
 version: "preprint"
 date-released: "2026-07-06"
 repository-code: "https://github.com/manuel-morales-a/flavourful-drell-yan-smeft-results"
+identifiers:
+  - type: other
+    value: "arXiv:2607.07791"
+    description: "arXiv preprint"
 abstract: "Ancillary files for a study of parton-distribution uncertainties in high-mass Drell-Yan SMEFT constraints across quark-flavour space."
 preferred-citation:
   type: article
@@ -19,3 +23,8 @@ preferred-citation:
     - family-names: "Morales-Alvarado"
       given-names: "Manuel"
   year: 2026
+  url: "https://arxiv.org/abs/2607.07791"
+  identifiers:
+    - type: other
+      value: "arXiv:2607.07791"
+      description: "arXiv preprint"
