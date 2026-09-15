@@ -8,6 +8,7 @@ This file defines the labels used throughout the ancillary result archive.
 - Use hyphenated labels for multi-word categories.
 - Organize result files by dataset, physics scenario, angular treatment, and systematic benchmark.
 - Keep numerical data in `results/`; keep descriptive metadata in `metadata/`.
+- Keep the profiled-likelihood surrogates and their loader in `approximate-chi2/`.
 
 ## Operator names
 
@@ -18,6 +19,7 @@ This file defines the labels used throughout the ancillary result archive.
 - For `C_qe`, the quark indices come first, for example `C_qe_11ll`.
 - Use `metadata/operator-map.md` for a readable table of computer names and rendered LaTeX labels.
 - Use `metadata/operator-map.yaml` for the machine-readable version of the same mapping.
+- The `analysis_label` form (for example `ClqP[ll,ll,1,1]`) is the one used inside the surrogate CSV files in `approximate-chi2/chi2_data/`. In the single-lepton surrogates, the lepton indices `1,1` and `2,2` denote electrons and muons.
 
 ## Units
 
@@ -55,3 +57,12 @@ This file defines the labels used throughout the ancillary result archive.
 
 - `fixed`: PDF nuisance parameters are fixed to their central values.
 - `profiled`: PDF nuisance parameters are profiled in the likelihood.
+
+## Likelihood-surrogate labels
+
+- Surrogate bundle stems have the form `<dataset>_<space>_boxscan_v1_quartic_coefficients`.
+- `cms` and `hllhc` in a stem correspond to the `cms-current` and `hl-lhc` datasets. The HL-LHC surrogates use the `angular` and `rsyst-0p2` setup.
+- `lfu`, `electron`, and `muon` in a stem denote the 18-parameter coefficient space: the `lfu` scenario, or the electron or muon sector of the `flavour-general` scenario with the other sector set to zero.
+- `boxscan_v1` identifies the training design and fit version described in `approximate-chi2/quartic_chi2_approximation.pdf`.
+- All surrogates use the `profiled` PDF treatment.
+- Machine-readable bundle descriptions are kept in `metadata/chi2-surrogates.yaml`.

@@ -1,0 +1,118 @@
+schema_version: 1
+description: >
+  Quartic polynomial surrogates for the nuisance-profiled Drell-Yan SMEFT
+  chi^2. Each surrogate is an 18-dimensional fourth-degree polynomial fitted
+  to exact profiled likelihood evaluations, with both PDF and experimental
+  systematic nuisance parameters profiled. Files live in approximate-chi2/;
+  the construction is documented in
+  approximate-chi2/quartic_chi2_approximation.pdf.
+
+directory: "approximate-chi2"
+data_directory: "approximate-chi2/chi2_data"
+notebook: "approximate-chi2/mathematica/QuarticChi2CSV.nb"
+note: "approximate-chi2/quartic_chi2_approximation.pdf"
+
+polynomial:
+  n_dim: 18
+  max_degree: 4
+  n_terms: 7315
+  index_base: 1
+  pdf_treatment: "profiled"
+  evaluation: >
+    z_i = C_i / s_i; y = L (z - z0);
+    chi2_approx = sum_k a_k prod_i y_i^{p_ki}.
+  coefficient_units: "TeV^-2"
+
+bundle_stem_template: "<dataset>_<space>_boxscan_v1_quartic_coefficients"
+bundle_files:
+  - suffix: "_variables.csv"
+    content: "Coordinate order, coefficient names, scales s_i, metric centre z0_i, physical centre c0_i."
+  - suffix: "_l_factor.csv"
+    content: "18 x 18 whitening matrix L; rows are y coordinates, columns are z coordinates."
+  - suffix: "_terms.csv"
+    content: "7315 monomials; the coefficient column holds a_k, power_1..power_18 hold the exponent vector."
+  - suffix: "_hessian.csv"
+    content: "Fitted quadratic metric H_z = L^T L in rescaled coordinates; diagnostics only."
+  - suffix: "_metadata.csv"
+    content: "Dimensions, index bases, and convention statements."
+
+# Validation residuals are |chi2_approx - chi2_full| on 10000 independent
+# points per bundle with exact Delta chi^2 <= 6 (Table 1 of the note).
+surrogates:
+  - stem: "cms_lfu_boxscan_v1_quartic_coefficients"
+    dataset: "cms-current"
+    scenario: "lfu"
+    lepton_sector: "ll"
+    notebook_symbol: "chi2CMSLFU"
+    coefficient_head: "CLFU"
+    validation:
+      median: 0.335
+      percentile_95: 1.006
+      fraction_below_0p2: 0.314
+
+  - stem: "cms_electron_boxscan_v1_quartic_coefficients"
+    dataset: "cms-current"
+    scenario: "flavour-general"
+    lepton_sector: "electron"
+    notebook_symbol: "chi2CMSElectron"
+    coefficient_head: "Ce"
+    validation:
+      median: 0.191
+      percentile_95: 1.096
+      fraction_below_0p2: 0.514
+
+  - stem: "cms_muon_boxscan_v1_quartic_coefficients"
+    dataset: "cms-current"
+    scenario: "flavour-general"
+    lepton_sector: "muon"
+    notebook_symbol: "chi2CMSMuon"
+    coefficient_head: "Cmu"
+    validation:
+      median: 0.186
+      percentile_95: 0.740
+      fraction_below_0p2: 0.526
+
+  - stem: "hllhc_lfu_boxscan_v1_quartic_coefficients"
+    dataset: "hl-lhc"
+    angular_setup: "angular"
+    systematic_benchmark: "rsyst-0p2"
+    scenario: "lfu"
+    lepton_sector: "ll"
+    notebook_symbol: "chi2HLLHCLFU"
+    coefficient_head: "CLFU"
+    validation:
+      median: 0.199
+      percentile_95: 0.548
+      fraction_below_0p2: 0.502
+
+  - stem: "hllhc_electron_boxscan_v1_quartic_coefficients"
+    dataset: "hl-lhc"
+    angular_setup: "angular"
+    systematic_benchmark: "rsyst-0p2"
+    scenario: "flavour-general"
+    lepton_sector: "electron"
+    notebook_symbol: "chi2HLLHCElectron"
+    coefficient_head: "Ce"
+    validation:
+      median: 0.144
+      percentile_95: 1.197
+      fraction_below_0p2: 0.584
+
+  - stem: "hllhc_muon_boxscan_v1_quartic_coefficients"
+    dataset: "hl-lhc"
+    angular_setup: "angular"
+    systematic_benchmark: "rsyst-0p2"
+    scenario: "flavour-general"
+    lepton_sector: "muon"
+    notebook_symbol: "chi2HLLHCMuon"
+    coefficient_head: "Cmu"
+    validation:
+      median: 0.092
+      percentile_95: 0.780
+      fraction_below_0p2: 0.690
+
+notes:
+  - "All six bundles share the same 18-coordinate ordering; see approximate-chi2/README.md."
+  - "Coefficient names in the CSV files use the analysis_label form of metadata/operator-map.yaml."
+  - "In the single-lepton surrogates, the coefficients of the other lepton sector are set to zero."
+  - "The surrogates are accurate in the inference region around the best fit and are not intended for the far tails."
