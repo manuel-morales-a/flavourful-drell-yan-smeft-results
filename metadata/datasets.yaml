@@ -15,12 +15,14 @@ datasets:
       angular_variable: "cos(theta*)"
       angular_frame: "Collins-Soper"
     minimum_mll_gev: 400
+    maximum_mll_gev: 3500
     source:
       paper: "CMS high-mass dilepton nonresonant search"
       reference: "TBD"
       hepdata: "TBD"
     notes:
       - "Uses aggregated high-mass dilepton bins for the ancillary result categories."
+      - "The 3.5-10 TeV bin, which has no observed events, is excluded in both channels and both angular hemispheres: 20 of the 24 bins enter the fits."
       - "Exact HEPData table links and bin definitions will be finalized with the numerical files."
 
   - id: "hl-lhc"
@@ -36,12 +38,12 @@ datasets:
       - id: "rsyst-0p2"
         r_syst: 0.2
         description: "Baseline improved-systematics projection."
-      - id: "rsyst-1p0"
-        r_syst: 1.0
-        description: "Conservative projection retaining current fractional systematics."
     angular_setups:
       - "angular"
       - "no-angular"
+    minimum_mll_gev: 400
+    maximum_mll_gev: 10000
     notes:
       - "The projection uses the same broad mass and angular bin categories as the current CMS setup."
+      - "All 24 bins, including 3.5-10 TeV, enter the projected fits."
       - "Numerical projection inputs will be added with the result files."

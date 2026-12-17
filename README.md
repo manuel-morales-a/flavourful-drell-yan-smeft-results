@@ -26,6 +26,10 @@ Paper identifiers:
 - DOI: TBD
 - Journal reference: TBD
 
+## Likelihood
+
+All files correspond to the revised analysis of the paper. In each bin, the SM, interference, and EFT-squared cross sections depend quadratically on the 80 Hessian PDF nuisance parameters, including all mixed nuisance terms, so PDF-EFT cross terms are retained. PDF variations rescale the Drell-Yan component of the background prediction, and experimental systematics enter through log-normal nuisance parameters. Fits to current CMS data use the 400-3500 GeV range (20 of the 24 bins), because the 3.5-10 TeV bins have no observed events; HL-LHC projections use all 24 bins.
+
 ## Repository layout
 
 ```text
@@ -68,9 +72,8 @@ Dataset labels:
 HL-LHC setup labels:
 
 - `angular`: results using the two Collins-Soper angular bins.
-- `no-angular`: results after merging angular bins.
+- `no-angular`: results after merging angular bins (`lfu` scenario).
 - `rsyst-0p2`: projected systematic covariance scaled by `r_syst = 0.2`.
-- `rsyst-1p0`: projected systematic covariance scaled by `r_syst = 1.0`.
 
 ## Approximate profiled chi^2
 

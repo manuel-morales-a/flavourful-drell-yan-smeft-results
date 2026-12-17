@@ -35,6 +35,12 @@ This file defines the labels used throughout the ancillary result archive.
 - Two-parameter contours use the 95% CL threshold `Delta chi^2 = 5.99`.
 - Bounds are reported with respect to the profiled best-fit point unless otherwise stated.
 
+## Interval tables
+
+- Each table lists one coefficient per row, in the order given by `coeff_index`.
+- `n_intervals95` is the number of disjoint 95% CL components of the one-parameter interval.
+- Component `k` is stored in `interval<k>_lower95` and `interval<k>_upper95`, ordered from left to right. Columns for components beyond `n_intervals95` are left empty.
+
 ## Dataset labels
 
 - `cms-current`: current CMS Run-II high-mass dilepton dataset at `sqrt(s) = 13 TeV`.
@@ -51,7 +57,6 @@ This file defines the labels used throughout the ancillary result archive.
 - `angular`: the two Collins-Soper angular bins are kept separate.
 - `no-angular`: Collins-Soper angular bins are merged.
 - `rsyst-0p2`: HL-LHC systematic covariance benchmark with `r_syst = 0.2`.
-- `rsyst-1p0`: HL-LHC systematic covariance benchmark with `r_syst = 1.0`.
 
 ## PDF-treatment labels
 
