@@ -77,9 +77,9 @@ HL-LHC setup labels:
 
 ## Approximate profiled chi^2
 
-`approximate-chi2/` provides fast analytic approximations to the fully profiled likelihood, so that the constraints can be reused in external fits or global analyses without re-running the nuisance profiling. Each surrogate is a fourth-degree polynomial in 18 Wilson coefficients, fitted to exact profiled `chi^2` evaluations in which both PDF and experimental systematic nuisances are profiled. Six surrogates are provided: the `lfu` scenario and the electron-only and muon-only sectors of the `flavour-general` scenario, each for `cms-current` and for the `hl-lhc` `angular`/`rsyst-0p2` projection.
+`approximate-chi2/` provides fast analytic approximations to the fully profiled likelihood, so that the constraints can be reused in external fits or global analyses without re-running the nuisance profiling. Each surrogate is a fourth-degree polynomial in 18 Wilson coefficients, fitted to exact profiled `chi^2` evaluations of the likelihood described above, in which both PDF and experimental systematic nuisances are profiled. Six surrogates are provided: the `lfu` scenario and the electron-only and muon-only sectors of the `flavour-general` scenario, each for `cms-current` and for the `hl-lhc` `angular`/`rsyst-0p2` projection.
 
-The CSV bundles in `approximate-chi2/chi2_data/` are self-describing, and `approximate-chi2/mathematica/QuarticChi2CSV.nb` reconstructs the `chi^2` expressions in Mathematica. See `approximate-chi2/README.md` for the coordinate ordering, the evaluation formula, and the validation summary, and `approximate-chi2/quartic_chi2_approximation.pdf` for the full description.
+The surrogates are finite-domain approximations with measured residuals of a few tenths to about one unit of `chi^2` in the 18-dimensional inference region, and larger tails; they are not precision replacements for exact profiling. The CSV bundles in `approximate-chi2/chi2_data/` are self-describing, and `approximate-chi2/mathematica/QuarticChi2CSV.nb` reconstructs the `chi^2` expressions in Mathematica. See `approximate-chi2/README.md` for the coordinate ordering, the evaluation formula, the supported domain, and the validation summary, and `approximate-chi2/quartic_chi2_approximation.pdf` for the full description.
 
 ## Citation
 

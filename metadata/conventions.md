@@ -65,9 +65,9 @@ This file defines the labels used throughout the ancillary result archive.
 
 ## Likelihood-surrogate labels
 
-- Surrogate bundle stems have the form `<dataset>_<space>_boxscan_v1_quartic_coefficients`.
+- Surrogate bundle stems have the form `<dataset>_<space>_boxscan_v2_quartic_coefficients`.
 - `cms` and `hllhc` in a stem correspond to the `cms-current` and `hl-lhc` datasets. The HL-LHC surrogates use the `angular` and `rsyst-0p2` setup.
 - `lfu`, `electron`, and `muon` in a stem denote the 18-parameter coefficient space: the `lfu` scenario, or the electron or muon sector of the `flavour-general` scenario with the other sector set to zero.
-- `boxscan_v1` identifies the training design and fit version described in `approximate-chi2/quartic_chi2_approximation.pdf`.
+- `boxscan_v2` identifies the fit version described in `approximate-chi2/quartic_chi2_approximation.pdf`, built on the revised likelihood. It replaces `boxscan_v1`, which was fitted to the likelihood of the first version of the paper.
 - All surrogates use the `profiled` PDF treatment.
 - Machine-readable bundle descriptions are kept in `metadata/chi2-surrogates.yaml`.
