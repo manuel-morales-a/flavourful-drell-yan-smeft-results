@@ -1,4 +1,4 @@
-# PDF effects in high-mass Drell-Yan SMEFT analyses across the flavour space
+# PDF effects in high-mass Drell-Yan SMEFT analyses across flavour space
 
 This repository hosts machine-readable ancillary files for the numerical results associated with this paper.
 

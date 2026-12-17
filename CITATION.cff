@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use these ancillary files, please cite the associated paper."
-title: "PDF effects in high-mass Drell-Yan SMEFT analyses across the flavour space"
+title: "PDF effects in high-mass Drell-Yan SMEFT analyses across flavour space"
 authors:
   - family-names: "Marzocca"
     given-names: "David"
@@ -16,7 +16,7 @@ identifiers:
 abstract: "Ancillary files for a study of parton-distribution uncertainties in high-mass Drell-Yan SMEFT constraints across quark-flavour space."
 preferred-citation:
   type: article
-  title: "PDF effects in high-mass Drell-Yan SMEFT analyses across the flavour space"
+  title: "PDF effects in high-mass Drell-Yan SMEFT analyses across flavour space"
   authors:
     - family-names: "Marzocca"
       given-names: "David"
